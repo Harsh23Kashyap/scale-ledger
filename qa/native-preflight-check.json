@@ -1,0 +1,31 @@
+{
+  "scope": "Separate authored two-rectangle API fixture; no cohort evaluated",
+  "native_revision": "f700c7790aaa030e794b52ba7791a05c085faf0c",
+  "fresh_process_repeat_equal": true,
+  "requested_dimensions": [
+    25.5,
+    16.5
+  ],
+  "observed_edge_lengths": [
+    [
+      26.0,
+      17.0
+    ],
+    [
+      26.0,
+      17.0
+    ]
+  ],
+  "oversize_requested_long_edge": 240,
+  "oversize_observed_edge_lengths": [
+    [
+      127.0,
+      8.995832400000001
+    ],
+    [
+      127.0,
+      8.99583244
+    ]
+  ],
+  "status": "passed"
+}
