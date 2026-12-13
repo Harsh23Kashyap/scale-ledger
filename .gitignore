@@ -1,0 +1,11 @@
+author-code/
+.venv/
+__pycache__/
+sources/*.pdf
+sources/*.png
+sources/*.txt
+author-code-*/
+sources/*.html
+
+qa/native-preflight
+qa/native-pack

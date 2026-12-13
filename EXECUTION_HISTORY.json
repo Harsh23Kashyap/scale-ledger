@@ -1,0 +1,15 @@
+{
+  "scope": "Local pre-execution commits, not public snapshot ancestry",
+  "commits": [
+    "fabbb2049bece6f036fa02f96a7db0f89201f8ca Build source-bound atlas inspector with search replay and review export",
+    "ba2c6ef06aaf3729d3b7d9abebe099ee45cd2991 Preserve paired native runs and independently verified scale-search findings",
+    "38f0cdfb5041c21400f2b313eefd4c548ca58d99 Seal prospective native study and fixed family-bootstrap analysis",
+    "5dd399a3b7817272d13f58ace93283b3533261f2 Freeze native atlas runner and independent trace checker before cohort execution",
+    "ec1089f746debe29eb85ce084e13a95d9215a212 Register authored atlas cohort and discrete search protocol before scoring",
+    "b6a6759dea2a9592e59a23541551d81fb0b2f45e Verify native packing API on separate authored rectangles",
+    "362381f6812dca484b03d9053f7a0be461f50491 Record full TABI manuscript reading and baseline audit question before scoring",
+    "3b9cf64858d5dfc6fa2fe2ec6bbb4f8cca843bcb Record partial manuscript reading explicitly before any study selection",
+    "9225df6f7aba1572389488447cdd772d8f18e26d Record current faculty identity, contacted-list exclusion and acquired TABI manuscript"
+  ],
+  "private_source_head": "fabbb2049bece6f036fa02f96a7db0f89201f8ca"
+}

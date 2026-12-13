@@ -1,0 +1,11 @@
+# TABI: reading and feasible research direction
+
+The full 22-page arXiv v1 manuscript was read, including implementation and evaluation appendices. The method combines chart-shape proxies, horizontal tightening, conservative per-texel pushing, interlock correction and knee-based row choices. It evaluates 64 scales in parallel and supports fixed gutters. These are the paper’s contributions, not new proposals here. Its interlock-correction pseudocode explicitly repeats monotone offset updates until stable.
+
+The authors compare against Xatlas using a binary search over the same 64 scale candidates. That motivates a concrete question: does a fixed native heuristic packing configuration have monotone feasibility across those scales? A binary search relies on that property. No counterexample, defect or altered paper result has been established here.
+
+A useful extension could audit the entire discrete feasibility trace, compare a paper-motivated binary search with a certified search, and expose actual placements and gutter/bounds evidence in an atlas inspection application. The complete 64-candidate evaluation would be a strong control. Full discrete search and certification are established techniques, not novel algorithms. A negative finding—no binary-search misses—must remain a valid outcome.
+
+Before choosing a protocol, inspect the native Xatlas API, fixed-resolution semantics, random state and repeated-call behaviour. Use newly authored chart sets unless a reusable paper dataset is obtained. Freeze the full cohort, options, native revision, search definitions and independent checker before evaluating cohort scales. Separate native packing outcomes from replayed query counts and from actual fresh runtime measurements.
+
+This would be a diagnostic of a referenced native baseline, not an implementation of TABI’s GPU shader, a reproduction of its dataset or timings, or evidence that its comparisons are wrong. The current UBC TABI project URL returned 404. Indexed material mentions code coming soon; a live code release has not been found. FlowLoops is a different paper/repository and cannot be substituted as TABI code. No paper figures or original model assets should be redistributed as decorative website content.

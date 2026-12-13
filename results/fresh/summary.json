@@ -1,0 +1,21 @@
+{
+  "cases": 48,
+  "native_calls": 3072,
+  "primary_mean_k_gain": 0.22916666666666666,
+  "descriptive_family_bootstrap_95pct": [
+    0.08333333333333333,
+    0.375
+  ],
+  "binary_miss_cases": 5,
+  "gains": 5,
+  "losses": 0,
+  "ties": 43,
+  "monotonicity_violation_cases": 7,
+  "mean_queries": {
+    "binary": 6.020833333333333,
+    "certified": 25.979166666666668,
+    "descending": 23.6875
+  },
+  "complete_queries": 64,
+  "scope": "Authored native-baseline diagnostic; certification equals complete quality by construction; query counts are replay counts, not measured runtime"
+}

@@ -1,0 +1,42 @@
+{
+  "paper": "TABI: Tight and Balanced Interactive Atlas Packing",
+  "url": "https://arxiv.org/abs/2602.07782",
+  "version": "v1,8Feb2026",
+  "pages": 22,
+  "physical_layout_lines": 1357,
+  "read_intervals": [
+    [
+      1,
+      220
+    ],
+    [
+      221,
+      440
+    ],
+    [
+      441,
+      680
+    ],
+    [
+      681,
+      920
+    ],
+    [
+      921,
+      1140
+    ],
+    [
+      1141,
+      1357
+    ]
+  ],
+  "unread_intervals": [],
+  "full_read_complete": true,
+  "visual_pages": [
+    14
+  ],
+  "artifact_code_acquired": false,
+  "experiment": "No cohort, protocol or scoring yet. Referenced native Xatlas baseline acquisition underway; it is not TABI source.",
+  "coverage": "All22pages: mainprose,method,Alg1\u20134,Tables1\u201315,all20figurecaptions,referencesandAppendicesA\u2013D.",
+  "visual_limits": "Figure14,interlock illustrations and Algorithm1 visually inspected. Other figure pixels not fully audited."
+}

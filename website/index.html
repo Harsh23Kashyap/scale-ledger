@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scale Ledger — inspect the scales a search skips</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to atlas inspector</a>
+    <header>
+      <a href="#">Scale Ledger</a>
+      <nav aria-label="Primary">
+        <a href="#desk">Inspector</a
+        ><a href="#evidence">Evidence &amp; limits</a
+        ><a href="https://github.com/Harsh23Kashyap/scale-ledger"
+          >Code &amp; records</a
+        >
+      </nav>
+    </header>
+    <main id="ui-content">
+      <section class="intro">
+        <div>
+          <p class="byline">A native packing search audit · Harsh Kashyap</p>
+          <h1>What happens between the scales you test?</h1>
+          <p>
+            On 48 authored chart sets, binary search missed the largest feasible
+            scale in <strong>5 cases</strong>. Inspect the saved layouts and the
+            candidates each search actually checked.
+          </p>
+          <a class="primary" href="#desk">Inspect a missed scale</a>
+        </div>
+        <div class="finding">
+          <h2>A useful check, with a cost</h2>
+          <p>
+            Checking skipped scales recovered the complete-search answer. It
+            took <strong>25.98 queries</strong> on average; searching down from
+            the largest scale took <strong>23.69</strong>. Binary alone took
+            6.02.
+          </p>
+          <p class="small">
+            Native Xatlas, authored inputs. This is not a reproduction of TABI’s
+            GPU implementation or its benchmark.
+          </p>
+        </div>
+      </section>
+      <section id="desk" tabindex="-1" aria-labelledby="desk-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="desk-title">Atlas inspector</h2>
+            <p>Choose a saved case, then follow the search.</p>
+          </div>
+          <button id="review" disabled>Add review note</button>
+        </div>
+        <div class="workspace">
+          <div class="case-panel" role="group" aria-label="Case selection">
+            <label for="family">Chart family</label
+            ><select id="family">
+              <option value="all">All families</option>
+              <option>rectangle</option>
+              <option>elbow</option>
+              <option>tee</option>
+              <option>cup</option>
+              <option>stair</option>
+              <option>ring</option></select
+            ><label for="filter">Cases to inspect</label
+            ><select id="filter">
+              <option value="all">All 48 cases</option>
+              <option value="miss">Binary misses</option>
+              <option value="nonmonotone">Non-monotone traces</option>
+            </select>
+            <div id="cases" class="case-list"></div>
+            <p id="case-count" class="small"></p>
+          </div>
+          <div class="inspection">
+            <h3 id="case-title">Loading evidence…</h3>
+            <p id="status" role="status">Loading saved study</p>
+            <button id="retry" hidden>Retry evidence</button>
+            <div id="loaded" hidden>
+              <div class="policies" role="group" aria-label="Search policy">
+                <button data-policy="binary">Binary</button
+                ><button data-policy="certified">Binary + check</button
+                ><button data-policy="descending">Descending</button
+                ><button data-policy="complete">Complete 64</button>
+              </div>
+              <p id="policy-description"></p>
+              <div class="playback">
+                <button id="play">Replay queries</button
+                ><button id="step">Next query</button
+                ><button id="reset">Reset</button
+                ><output id="query-position"></output>
+              </div>
+              <div
+                id="strip"
+                class="strip"
+                role="group"
+                aria-label="64 saved scale candidates"
+              ></div>
+              <div class="legend">
+                <span><i class="yes"></i>One atlas</span
+                ><span><i class="no"></i>Multiple atlases</span
+                ><span><i class="visited"></i>Queried</span>
+              </div>
+              <div class="scale-control">
+                <label for="scale"
+                  >Inspect scale <output id="scale-label"></output></label
+                ><input
+                  type="range"
+                  id="scale"
+                  min="1"
+                  max="64"
+                  value="55"
+                /><label for="atlas">Sub-atlas</label
+                ><select id="atlas"></select>
+              </div>
+              <div class="canvas">
+                <svg
+                  id="atlas-svg"
+                  viewBox="0 0 128 128"
+                  role="img"
+                  aria-label="Saved chart placement"
+                ></svg>
+              </div>
+              <p id="placement-detail" class="small"></p>
+              <button id="export" disabled>Export this saved record</button>
+              <p id="export-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="evidence">
+        <h2>What was tested</h2>
+        <p class="measure">
+          TABI describes a binary-search Xatlas baseline over 64 scales. I
+          tested a specified native configuration on new chart sets to inspect
+          that assumption. The authors’ exact search code was unavailable; this
+          search is paper-motivated, not their released implementation.
+        </p>
+        <details>
+          <summary>Results and the stronger control</summary>
+          <div id="results-table"></div>
+          <p>
+            Mean recovered scale gain: 0.2292 of 64 steps, with a descriptive
+            six-family bootstrap interval of [0.0833, 0.3750]. Five gains, zero
+            losses, 43 ties. Certified search matches complete quality by
+            construction. These authored inputs do not establish a natural-task
+            population benefit. Query counts are replay counts, not measured
+            runtime.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption>
+                All 48 saved cases
+              </caption>
+              <thead>
+                <tr>
+                  <th>Case</th>
+                  <th>Binary best</th>
+                  <th>Complete best</th>
+                  <th>Monotone?</th>
+                </tr>
+              </thead>
+              <tbody id="all-cases"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>Native settings, validation and limits</summary>
+          <p>
+            Xatlas f700c779, fixed resolution128, padding1, bilinear enabled,
+            random placement, chart rotation enabled, rotation-to-axis disabled.
+            Each scale uses a fresh atlas. Native chart dimensions are rounded
+            to texels; requested scale is not exact uniform final geometry.
+            Authored charts stay below the separately verified automatic shrink
+            cap.
+          </p>
+          <p>
+            The independent checker validates all 3,072 outputs, input indices
+            and vertex references, finite coordinates, fixed bounds, and
+            reconstructed search traces. It does not certify a continuous
+            geometric gutter or no-overlap theorem. No original paper models or
+            TABI GPU shaders are bundled. This page replays saved packings and
+            cannot pack arbitrary uploads.
+          </p>
+          <p id="reproduction">
+            Fresh native execution passed the same independent checks. All 48
+            compressed case traces, completion record, independent report and
+            summary are byte-identical across the two runs; timing logs are
+            retained separately.
+          </p>
+          <p>
+            Full manuscript read: 22 pages including implementation appendices.
+            The UBC TABI project URL returned404 at acquisition. No claim that
+            this changes the paper’s benchmark or GPU timing results.
+          </p>
+        </details>
+        <details>
+          <summary>Sources and reproducibility</summary>
+          <p>
+            <a href="https://arxiv.org/abs/2602.07782"
+              >TABI — Gu, Vining and Sheffer (2026)</a
+            >
+            · <a href="https://github.com/jpcy/xatlas">Xatlas (MIT)</a> ·
+            <a href="https://github.com/Harsh23Kashyap/scale-ledger"
+              >Protocol, code and raw results</a
+            >
+          </p>
+          <p>
+            All charts are authored for this diagnostic. Personal notes remain
+            in this browser until exported. No analytics or external services
+            receive them.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="https://www.cs.ubc.ca/people/alla-sheffer"
+        >Alla Sheffer’s research</a
+      >
+    </footer>
+    <dialog id="ui-editor-modal" aria-labelledby="note-title">
+      <form method="dialog">
+        <h2 id="note-title">Your review note</h2>
+        <p id="note-context"></p>
+        <label for="note">Observation or next check</label
+        ><textarea id="note" rows="5" maxlength="4000"></textarea>
+        <div class="dialog-actions">
+          <button value="cancel">Cancel</button
+          ><button id="save" value="save">Save note</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="ui-edit-bar">
+      <button id="text-size">Larger text</button
+      ><button id="theme">Dark view</button>
+    </div>
+  </body>
+</html>

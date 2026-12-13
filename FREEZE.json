@@ -1,0 +1,17 @@
+{
+  "status": "before cohort execution",
+  "protocol_commit": "ec1089f",
+  "runner_checker_commit": "5dd399a",
+  "sha256": {
+    "PROTOCOL.md": "5fe3f295e8d12cc62fd70ab4ca57697d315cb83b9469f431ef8d0a87cceb796b",
+    "inputs/cohort.json": "fd2c34624706d3d0ab00a85026189687c8c2e9f22967692a19fc97e0af962fe0",
+    "analysis/prepare_inputs.py": "599b4889083b76c7474cadc80e20e6d2a6cc51e9a91b016ab881c9c8a9168d00",
+    "analysis/pack.cpp": "d565c900c30c25eb1ef3ff12bf62160545bbec429bca3407d6ba458e5f7c3e3d",
+    "analysis/run_study.py": "997a051d0dcb0563e3d26bb2c9caa09fdc768b5cc0235c8bc763661094916b8c",
+    "analysis/check_study.py": "05131f696d8bf2ee4115d62eb78236fc63ffd0ffe8b663079a2963bbc3b34226",
+    "analysis/summarize.py": "3dedf7c39935c90aa1e253f2477906be389b70c5af69cb847ab5cf06cb83212e",
+    "author-code-xatlas/source/xatlas/xatlas.cpp": "0ed0283aad005c94738cb0cc4612dba264379d29dea5b3c9b242f2d4752d5df4",
+    "author-code-xatlas/source/xatlas/xatlas.h": "e7675335ad8ab1c1cc9060ad153cf6b8ba2ee914282044eb5f02c49590218fbd"
+  },
+  "search_fixture_tests": 1024
+}
