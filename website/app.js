@@ -8,7 +8,8 @@ let study,
   position = 0,
   timer = null,
   generation = 0;
-const cache = new Map();
+const cache = new Map(),
+  notes = new Map();
 const colors = [
   "#b78da8",
   "#8caac1",
@@ -33,6 +34,7 @@ function stop() {
   clearInterval(timer);
   timer = null;
   $("play").textContent = "Replay queries";
+  $("play").setAttribute("aria-pressed", "false");
 }
 function queries() {
   return policy === "complete"
@@ -43,6 +45,7 @@ function storageKey() {
   return "scale-ledger-note/" + row.case;
 }
 function readNote() {
+  if (notes.has(storageKey())) return notes.get(storageKey());
   try {
     return localStorage.getItem(storageKey()) || "";
   } catch {
@@ -50,6 +53,7 @@ function readNote() {
   }
 }
 function listCases() {
+  if (!study) return;
   const list = study.rows.filter(
     (r) =>
       ($("family").value === "all" || r.family === $("family").value) &&
@@ -80,7 +84,10 @@ function listCases() {
   }
   $("case-count").textContent = list.length + " cases";
   if (!list.length) {
+    generation++;
     stop();
+    $("retry").hidden = true;
+    $("case-title").textContent = "No case selected";
     records = null;
     row = null;
     $("loaded").hidden = true;
@@ -103,9 +110,9 @@ async function loadCase(next) {
   $("status").textContent = "Loading saved native packings…";
   listCases();
   try {
-    let saved = cache.get(row.case);
+    let saved = cache.get(next.case);
     if (!saved) {
-      const response = await fetch("data/" + row.case + ".json.gz");
+      const response = await fetch("data/" + next.case + ".json.gz");
       if (!response.ok)
         throw Error("Saved data returned HTTP " + response.status);
       const bytes = await response.arrayBuffer();
@@ -113,7 +120,7 @@ async function loadCase(next) {
         new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
         (x) => x.toString(16).padStart(2, "0"),
       ).join("");
-      if (hash !== row.source_sha256)
+      if (hash !== next.source_sha256)
         throw Error("Saved data hash does not match the study manifest");
       saved = JSON.parse(
         await new Response(
@@ -246,8 +253,9 @@ function render() {
   $("play").disabled =
     matchMedia("(prefers-reduced-motion: reduce)").matches ||
     position >= q.length;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-    $("play").title = "Reduced motion: use Next query";
+  $("play").title = matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "Reduced motion: use Next query"
+    : "";
   $("strip").replaceChildren();
   row.feasible.forEach((good, i) => {
     const b = document.createElement("button");
@@ -330,8 +338,12 @@ $("play").onclick = () => {
   if (!records) return;
   if (position >= queries().length) position = 0;
   $("play").textContent = "Pause";
+  $("play").setAttribute("aria-pressed", "true");
   timer = setInterval(step, 650);
 };
+new IntersectionObserver((entries) => {
+  if (!entries[0].isIntersecting) stop();
+}).observe($("strip"));
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
@@ -343,14 +355,15 @@ matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
   },
 );
 $("review").onclick = openNote;
-$("save").onclick = (e) => {
+$("save").onclick = () => {
+  if (!records) return;
+  notes.set(storageKey(), $("note").value);
   try {
     localStorage.setItem(storageKey(), $("note").value);
     $("export-status").textContent = "Review note saved locally.";
   } catch {
-    e.preventDefault();
-    $("note-context").textContent =
-      "Browser storage unavailable. Copy your note before closing.";
+    $("export-status").textContent =
+      "Browser storage unavailable; your note is kept in this tab and included in exports.";
   }
 };
 $("export").onclick = () => {
@@ -387,25 +400,41 @@ $("text-size").onclick = () => {
     large ? "1" : "1.25",
   );
   $("text-size").textContent = large ? "Larger text" : "Normal text";
+  $("text-size").setAttribute("aria-pressed", String(!large));
 };
 $("theme").onclick = () => {
   document.body.classList.toggle("dark");
+  $("theme").setAttribute(
+    "aria-pressed",
+    String(document.body.classList.contains("dark")),
+  );
   $("theme").textContent = document.body.classList.contains("dark")
     ? "Light view"
     : "Dark view";
 };
 document.addEventListener("keydown", (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key === "e") {
+  if (
+    (e.metaKey || e.ctrlKey) &&
+    e.key === "e" &&
+    records &&
+    !$("ui-editor-modal").open &&
+    !(
+      e.target instanceof Element &&
+      e.target.closest("input, textarea, select, [contenteditable]")
+    )
+  ) {
     e.preventDefault();
     openNote();
   }
   if (e.key === "Escape") stop();
 });
 async function init() {
+  $("family").disabled = $("filter").disabled = true;
   try {
     const response = await fetch("study.json");
     if (!response.ok) throw Error("Study manifest HTTP " + response.status);
     study = await response.json();
+    $("family").disabled = $("filter").disabled = false;
     const params = new URL(location.href).searchParams;
     row =
       study.rows.find((r) => r.case === params.get("case")) ||
